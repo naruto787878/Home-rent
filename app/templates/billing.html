@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Billing · HRS{% endblock %}
+{% block content %}
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center;">
+    <h2>Billing</h2>
+    <form action="{{ url_for('bp.billing_generate') }}" method="post">
+      <button class="btn primary">Generate Current Month Bills</button>
+    </form>
+  </div>
+
+  <form class="form" method="get" style="display:flex;gap:10px;align-items:end">
+    <label>Tenant
+      <select name="tenant_id">
+        <option value="">Any</option>
+        {% for t in tenants %}
+          <option value="{{ t.id }}" {% if request.args.get('tenant_id')==t.id|string %}selected{% endif %}>{{ t.name }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Year <input type="number" name="year" value="{{ request.args.get('year','') }}"></label>
+    <label>Month <input type="number" name="month" value="{{ request.args.get('month','') }}" min="1" max="12"></label>
+    <button class="btn">Filter</button>
+  </form>
+
+  <table class="table">
+    <tr><th>ID</th><th>Tenant</th><th>Period</th><th>Due</th><th>Amount</th><th>Status</th><th>Actions</th></tr>
+    {% for b in bills %}
+      <tr>
+        <td>{{ b.id }}</td>
+        <td>{{ b.tenant.name if b.tenant else '-' }}</td>
+        <td>{{ '%02d'|format(b.month) }}/{{ b.year }}</td>
+        <td>{{ b.due_date }}</td>
+        <td>{{ b.amount }}</td>
+        <td>{{ b.status }}{% if b.paid_date %} ({{ b.paid_date }}){% endif %}</td>
+        <td>
+          {% if b.status == 'Pending' %}
+            <form style="display:inline" method="post" action="{{ url_for('bp.billing_mark_paid', bid=b.id) }}">
+              <button class="btn">Mark Paid</button>
+            </form>
+          {% else %}
+            <a class="btn" href="{{ url_for('bp.billing_receipt_pdf', bid=b.id) }}">PDF</a>
+            <form style="display:inline" method="post" action="{{ url_for('bp.billing_email_receipt', bid=b.id) }}">
+              <button class="btn">Email Receipt</button>
+            </form>
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+  </table>
+
+  <div style="margin-top:10px">
+    <a class="btn" href="{{ url_for('bp.export_tenants') }}">Export Tenants CSV</a>
+    <a class="btn" href="{{ url_for('bp.export_billing') }}">Export Billing CSV</a>
+  </div>
+</div>
+{% endblock %}

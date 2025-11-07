@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Home Rental System{% endblock %}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="{{ url_for('static', filename='css/neon.css') }}" rel="stylesheet">
+
+</head>
+<body>
+  <nav class="nav">
+    <div class="brand">🏠 HRS</div>
+    <div class="spacer"></div>
+    {% if current_user.is_authenticated %}
+      <a class="btn" href="{{ url_for('bp.dashboard') }}">Dashboard</a>
+      <a class="btn" href="{{ url_for('bp.properties') }}">Properties</a>
+      <a class="btn" href="{{ url_for('bp.tenants') }}">Tenants</a>
+      <a class="btn" href="{{ url_for('bp.billing_list') }}">Billing</a>
+      <a class="btn" href="{{ url_for('bp.activity') }}">Activity</a>
+      <a class="btn" href="{{ url_for('bp.owner_profile') }}">Owner</a>
+      <a class="btn danger" href="{{ url_for('bp.logout') }}">Logout</a>
+    {% endif %}
+  </nav>
+  <div class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for cat,msg in messages %}
+        <div class="flash {{ cat }}">{{ msg }}</div>
+      {% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </div>
+</body>
+</html>

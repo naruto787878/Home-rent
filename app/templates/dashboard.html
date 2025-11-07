@@ -1,0 +1,49 @@
+ {% extends "base.html" %}
+{% block title %}Dashboard · HRS{% endblock %}
+{% block content %}
+
+<h2>Dashboard</h2>
+
+<div class="grid">
+  <div class="stat"><div class="label">Total Tenants</div><div class="value">{{ stats.total_tenants }}</div></div>
+  <div class="stat"><div class="label">Available Properties</div><div class="value">{{ stats.available_properties }}</div></div>
+  <div class="stat"><div class="label">Occupied Properties</div><div class="value">{{ stats.occupied_properties }}</div></div>
+  <div class="stat"><div class="label">Pending Bills</div><div class="value">{{ stats.pending_bills }}</div></div>
+</div>
+
+<div class="card">
+  <b>Last Reminder Sent:</b> {{ stats.last_reminder }}
+  <form action="{{ url_for('bp.reminders_send') }}" method="post" style="display:inline">
+    <button class="btn">Send Reminders Now</button>
+  </form>
+</div>
+
+<div class="card">
+  <h3>Upcoming / Pending Bills (Top 5)</h3>
+  <table class="table">
+    <tr>
+      <th>Tenant</th>
+      <th>Month</th>
+      <th>Due</th>
+      <th>Amount</th>
+      <th>Actions</th>
+    </tr>
+    {% for b,t,wa,upi in stats.wa_rows %}
+
+      <tr>
+        <td>{{ t.name }}</td>
+        <td>{{ '%02d'|format(b.month) }}/{{ b.year }}</td>
+        <td>{{ b.due_date }}</td>
+        <td>₹{{ b.amount }}</td>
+        <td>
+          <a class="btn" href="{{ wa }}" target="_blank">WhatsApp</a>
+         <a class="btn primary" href="{{ upi }}" target="_blank">Pay UPI (PhonePe)</a>
+
+           
+        </td>
+      </tr>
+    {% endfor %}
+  </table>
+</div>
+
+{% endblock %}

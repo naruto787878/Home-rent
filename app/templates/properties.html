@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Properties · HRS{% endblock %}
+{% block content %}
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <h2>Properties</h2>
+    <a class="btn primary" href="{{ url_for('bp.property_new') }}">Add Property</a>
+  </div>
+  <table class="table">
+    <tr><th>ID</th><th>Name</th><th>Address</th><th>Status</th><th>Rent</th><th>Actions</th></tr>
+    {% for p in props %}
+      <tr>
+        <td>{{ p.id }}</td><td>{{ p.name }}</td><td>{{ p.address }}</td>
+        <td>{{ p.status }}</td><td>{{ p.rent_price or 0 }}</td>
+        <td>
+          <a class="btn" href="{{ url_for('bp.property_edit', pid=p.id) }}">Edit</a>
+          <form style="display:inline" method="post" action="{{ url_for('bp.property_delete', pid=p.id) }}">
+            <button class="btn danger" onclick="return confirm('Delete?')">Delete</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

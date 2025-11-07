@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Owner Profile · HRS{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Owner Profile</h2>
+  <form class="form" method="post">
+    <label>Name <input name="name" value="{{ o.name if o else '' }}"></label>
+    <label>Email <input name="email" value="{{ o.email if o else '' }}"></label>
+    <label>Phone <input name="phone" value="{{ o.phone if o else '' }}"></label>
+    <label>Address <input name="address" value="{{ o.address if o else '' }}"></label>
+    <label>UPI ID <input name="upi_id" value="{{ o.upi_id if o else '' }}"></label>
+    <button class="btn primary">Save</button>
+  </form>
+</div>
+{% endblock %}

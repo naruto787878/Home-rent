@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Login · HRS{% endblock %}
+{% block content %}
+<div class="card" style="max-width:420px;margin:60px auto;">
+  <h2>Admin Login</h2>
+  <form method="post" class="form">
+    <label>Username <input name="username" required autofocus></label>
+    <label>Password <input type="password" name="password" required></label>
+    <button class="btn primary" type="submit">Login</button>
+  </form>
+</div>
+{% endblock %}

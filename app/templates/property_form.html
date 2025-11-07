@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Property · HRS{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>{{ 'Edit Property' if p else 'New Property' }}</h2>
+  <form method="post" class="form">
+    <label>Name <input name="name" value="{{ p.name if p else '' }}" required></label>
+    <label>Address <input name="address" value="{{ p.address if p else '' }}"></label>
+    <label>Status
+      <select name="status">
+        {% for s in ['Available','Occupied','Maintenance'] %}
+          <option value="{{ s }}" {% if p and p.status==s %}selected{% endif %}>{{ s }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Default Rent Price <input type="number" step="0.01" name="rent_price" value="{{ p.rent_price if p and p.rent_price else 0 }}"></label>
+    <button class="btn primary">Save</button>
+  </form>
+</div>
+{% endblock %}
